@@ -20,13 +20,15 @@ jobs:
       - run: npm ci
       - run: npm test
       - run: npm pack
-      # Trusted publishing (OIDC): the package's npm settings link this repo +
-      # this workflow file, so npm publish authenticates via Actions OIDC — no
-      # NPM_TOKEN secret. Requires npm >= 11.5.15 on the runner.
-      - name: Publish to npm (OIDC trusted publishing)
-        run: npm publish --provenance --access public
       - name: Create GitHub release with the packed tarball
         uses: softprops/action-gh-release@v2
         with:
           files: dsh-stageshow-*.tgz
           body: Install with Plugins → Add plugin, or the tarball / github:chrischjh/dsh-stageshow spec.
+      # Trusted publishing (OIDC): requires the npm-side link of this repo +
+      # workflow on the package settings page; until that is configured this
+      # step logs a failure without blocking the release. Requires npm
+      # >= 11.5.15 on the runner.
+      - name: Publish to npm (OIDC trusted publishing, non-blocking until configured)
+        continue-on-error: true
+        run: npm publish --provenance --access public
