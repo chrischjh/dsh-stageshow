@@ -50,8 +50,8 @@ your project per the skill's workflow.
 ```
 
 The bundle is Host-only; it needs no client half and declares no DSH-shipped
-packages as dependencies. Requires DSH ≥ 0.2.0-rc.2 (the `ctx.skills`
-provider API).
+packages as dependencies. Requires DSH `^0.3.0-rc.1` (the `ctx.skills`
+provider API). For DSH 0.2.x use dsh-stageshow@0.1.0.
 
 ## Integrity
 

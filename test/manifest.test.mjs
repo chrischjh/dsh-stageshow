@@ -13,7 +13,8 @@ test('manifest: bundle contract is complete', async () => {
   assert.equal(pkg.name, 'dsh-stageshow')
   assert.equal(pkg.type, 'module')
   assert.ok(pkg.dsh?.bundle?.patch === './cordis.patch.yml', 'dsh.bundle.patch required (dsh.client alone is not installable)')
-  assert.match(pkg.dsh?.engines?.dsh ?? '', /^>=/, 'engines.dsh range required')
+  const engines = pkg.dsh?.engines?.dsh ?? ''
+  assert.ok(/^(>=|\^)/.test(engines), 'engines.dsh range required (caret with prerelease suffix or >=)')
   assert.equal(pkg.exports['.'], './index.js')
   assert.equal(pkg.exports['./icon'], './icon.svg')
   for (const required of ['index.js', 'cordis.patch.yml', 'icon.svg', 'README.md', 'LICENSE', 'NOTICE.md', 'UPSTREAM.lock.json', 'skills']) {
