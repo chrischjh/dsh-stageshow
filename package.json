@@ -1,6 +1,6 @@
 {
   "name": "dsh-stageshow",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "type": "module",
   "description": "Ships the Stageshow skill (faux product UI illustrations in React) as a DSH skill, vendored byte-identical from benjitaylor/skills.",
   "license": "MIT",
@@ -42,7 +42,7 @@
   },
   "dsh": {
     "engines": {
-      "dsh": "^0.3.0-rc.1"
+      "dsh": ">=0.3.0-rc.1 <0.5.0"
     },
     "bundle": {
       "patch": "./cordis.patch.yml"

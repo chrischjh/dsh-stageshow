@@ -147,9 +147,14 @@ export function apply(ctx, config = {}) {
 
   // Optional capability: the self-check tool needs ctx.tools, which not every
   // composition mounts. The skill itself must not depend on it.
-  const tools = ctx.get('tools')
-  if (tools !== undefined) {
-    ctx.effect(() => tools.register({
+  //
+  // DSH 0.4 mounts tool registries after bundle rows, so a one-time read at
+  // activation can see `tools` undefined and silently drop the tool. Wait for
+  // the service with ctx.inject; older DSH without it keeps the direct read.
+  const registerTools = (scoped) => {
+    const tools = scoped.get('tools')
+    if (tools === undefined || typeof tools.register !== 'function') return
+    scoped.effect(() => tools.register({
       name: 'stageshow_self_check',
       description: 'Verify the vendored Stageshow skill: SKILL.md parses, every vendored file matches the pinned upstream commit hash lock, and the bundled skill rank agrees with the installed DSH. Read-only; returns a structured report.',
       parameters: { type: 'object', additionalProperties: false, properties: {} },
@@ -246,6 +251,12 @@ export function apply(ctx, config = {}) {
         return { card: 'generic', title: 'Stageshow self-check', kind: 'read' }
       },
     }), 'stageshow self-check tool')
+  }
+
+  if (typeof ctx.inject === 'function') {
+    ctx.inject(['tools'], (scoped) => registerTools(scoped !== null && typeof scoped === 'object' ? scoped : ctx))
+  } else {
+    registerTools(ctx)
   }
 
   async function selfCheck(signal) {

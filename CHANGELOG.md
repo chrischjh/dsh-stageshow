@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.1.2 — 2026-12-28
+
+- DSH 0.4.0-rc.1 compatibility: the optional `stageshow_self_check` tool now
+  registers when `tools` mounts after this bundle activates (`ctx.inject(['tools'],
+  …)`), as it does in DSH 0.4. On 0.4.0-rc.1 the row was active and the skill
+  loaded, but `ctx.get('tools')` returned undefined during `apply`, so the tool
+  silently never registered. Older DSH without `ctx.inject` keeps the direct read.
+- `engines.dsh` widened to `>=0.3.0-rc.1 <0.5.0` (0.3.x and 0.4.x; DSH 0.2.x
+  stays on 0.1.0). Upstream Stageshow is unchanged at 1.1.1 (commit `299140f`).
+
 ## 0.1.1 — 2026-12-12
 
 - Compatibility: raise `engines.dsh` to `^0.3.0-rc.1` for DSH 0.3.0-rc.1. The
